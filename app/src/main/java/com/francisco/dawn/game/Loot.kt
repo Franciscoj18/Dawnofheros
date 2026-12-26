@@ -42,7 +42,7 @@ object Loot {
         Kind(Slot.AMULETO, "i_amulet", "Talismán", hp = 1.0, mp = 0.6, mag = 0.5, legend = "Ojo del Destino")
     )
 
-    fun material(tier: Int) = materials.last { tier >= it.minTier }
+    private fun material(tier: Int) = materials.last { tier >= it.minTier }
 
     /** Rareza al azar. [bonus] mueve la probabilidad hacia lo raro (suerte, élites, jefes). */
     fun rollRarity(rng: Random, bonus: Int = 0, minRarity: Rarity = Rarity.COMUN): Rarity {

@@ -458,8 +458,8 @@ class Battle(
         return d
     }
 
-    private fun physical(raw: Double, def: Double) = raw * raw / (raw + def)
-    private fun magical(raw: Double, def: Double) = raw * raw / (raw + def * 0.5)
+    private fun physical(raw: Double, def: Number): Double { val d = def.toDouble(); return raw * raw / (raw + d) }
+    private fun magical(raw: Double, def: Number): Double { val d = def.toDouble() * 0.5; return raw * raw / (raw + d) }
 
     private fun elementMult(e: Element) = when (e) {
         in def.weak -> 1.5
